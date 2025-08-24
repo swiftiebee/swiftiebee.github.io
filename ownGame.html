@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Своя Игра НЕЙМАРК - Командная версия (5 команд)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 2px solid #ff7700;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            color: #ff7700;
+            text-shadow: 0 0 10px rgba(255, 119, 0, 0.7);
+        }
+
+        .round-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .round-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            text-align: center;
+            min-width: 180px;
+            border: 2px solid #ff7700;
+        }
+
+        .round-title {
+            font-size: 0.9rem;
+            color: #ff7700;
+            margin-bottom: 5px;
+        }
+
+        .score-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            padding: 0px 20px 0px 20px;
+        }
+
+        .score-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 10px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            text-align: center;
+            min-width: 200px;
+            border: 2px solid #ff7700;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+
+        .score-title {
+            font-size: 1rem;
+            color: #ff7700;
+            margin-bottom: 5px;
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            background: rgba(199, 81, 0, 0.9);
+            border-radius: 10px;
+            text-align: center;
+            padding: 15px 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ff7700;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .question-cell {
+            background: linear-gradient(135deg, #ff7700, #ff5500);
+            border-radius: 10px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #1e3799;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 55, 153, 0.3), rgba(30, 55, 153, 0.1));
+            z-index: 1;
+        }
+
+        .question-cell span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .question-cell:hover {
+            transform: scale(0.95);
+            background: linear-gradient(135deg, #ff5500, #ff7700);
+            box-shadow: 0 0 15px #ffd700;
+        }
+
+        .question-cell.used {
+            background: rgba(50, 50, 50, 0.5);
+            color: rgba(255, 255, 255, 0.3);
+            cursor: default;
+            transform: scale(0.95);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Изменено с center на flex-start */
+            z-index: 1000;;
+            overflow-y: auto; /* Добавлено */
+            padding: 20px 0; /* Добавлено */
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            max-height: 90vh; /* Ограничение по высоте */
+            overflow-y: auto; /* Включение прокрутки */
+            margin: auto; /* Центрирование */
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            width: 90%;
+            max-width: 900px;
+            min-height: 700px;
+            border-radius: 20px;
+            padding: 20px 40px 40px;
+            position: relative;
+            border: 3px solid #ff7700;
+            box-shadow: 0 0 30px rgba(255, 119, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 2.2rem;
+            margin: 20px 0 40px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0 20px;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+            padding-top: 10px;
+        }
+
+        .answer-text {
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin: 20px 0 40px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            display: none;
+            max-height: none;
+            overflow-y: visible;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .image-container {
+            max-width: 100%;
+            max-height: none;
+            min-height: 150px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 3px solid #ff7700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 400px;
+            min-height: 150px;
+            object-fit: contain;
+        }
+
+        .video-container {
+            max-width: 100%;
+            max-height: 400px;
+            min-height: 150px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 3px solid #ff7700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .video-container video {
+            max-width: 100%;
+            max-height: 400px;
+            min-height: 150px;
+            object-fit: contain;
+        }
+
+        .point-value {
+            background: #ff7700;
+            color: #000;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1.5rem;
+        }
+
+        .category-name {
+            grid-column: span 2;
+            background: #ff5500;
+            color: #fff;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .team-selector {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        button {
+            background: linear-gradient(to bottom, #ff7700, #ff5500);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-btn-small {
+            padding: 12px 20px;
+            min-width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .team-btn-1 {
+            background: linear-gradient(to bottom, #ff7700, #ff5500);
+        }
+
+        .team-btn-2 {
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+        }
+
+        .team-btn-3 {
+            background: linear-gradient(to bottom, #2196F3, #0D47A1);
+        }
+
+        .team-btn-4 {
+            background: linear-gradient(to bottom, #9C27B0, #6A1B9A);
+        }
+
+        .team-btn-5 {
+            background: linear-gradient(to bottom, #9955dd, #9955dd);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.1);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .final-message {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 30px 0;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+        }
+
+        .team-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .team-btn {
+            padding: 10px 20px;
+            min-width: 120px;
+            font-size: 1rem;
+        }
+
+        .round-indicator {
+            background: #ff5500;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        #back-to-teams {
+            background: linear-gradient(to bottom, #6c757d, #495057);
+            color: white;
+        }
+
+        /* Новая кнопка */
+        #back-to-menu {
+            background: linear-gradient(to bottom, #ffc107, #ff9800);
+            color: #000;
+        }
+
+        @media (max-width: 1200px) {
+            .score-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .question-text, .answer-text {
+                font-size: 1.8rem;
+            }
+
+            .image-container, .image-container img,
+            .video-container, .video-container video {
+                max-height: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .score-container {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .team-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .team-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .question-text, .answer-text {
+                font-size: 1.5rem;
+                margin: 20px 0;
+                max-height: 200px;
+            }
+
+            .image-container, .image-container img,
+            .video-container, .video-container video {
+                max-height: 200px;
+            }
+        }
+
+        /* Обновленные стили для модального окна и адаптива */
+        .modal-content {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            width: 95%;
+            max-width: 900px;
+            min-height: 500px;
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            border: 3px solid #ff7700;
+            box-shadow: 0 0 30px rgba(255, 119, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-y: visible;
+        }
+
+        .action-container {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 0 20px;
+            padding: 0;
+            width: 100%;
+        }
+
+        .close-btn {
+            background: #8b0000;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px solid #ff7700;
+            z-index: 10;
+        }
+
+        .category-name, .point-value, .round-indicator {
+            padding: 8px 15px;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .team-indicator {
+            background: #ff7700;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 10px 0;
+            width: fit-content;
+        }
+
+        .selected-team {
+            font-size: 1rem;
+            padding: 8px 15px;
+            margin: 10px auto;
+        }
+
+        .team-selector {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        .team-btn-small {
+            padding: 10px 15px;
+            min-width: 120px;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0 0;
+            width: 100%;
+        }
+
+        .controls button {
+            padding: 12px 15px;
+            font-size: 1rem;
+            min-width: 150px;
+            margin: 0;
+        }
+
+        .question-text, .answer-text {
+            max-height: none; /* Ограничение высоты текста */
+            overflow-y: visible; /* Прокрутка при необходимости */
+            font-size: 1.5rem;
+            margin: 15px 0;
+            padding: 0 10px;
+            width: 100%
+        }
+
+        .image-container, .image-container img,
+        .video-container, .video-container video {
+            max-height: 200px;
+            min-height: 100px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 20px 15px 20px;
+                min-height: 400px;
+            }
+
+            .question-text, .answer-text {
+                font-size: 1.2rem;
+                max-height: 150px;
+            }
+
+            .team-btn-small {
+                min-width: 100px;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+
+            .controls button {
+                min-width: 120px;
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+
+            .category-name, .point-value, .round-indicator {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                padding: 20px 10px 15px;
+                min-height: 300px;
+            }
+
+            .question-text, .answer-text {
+                font-size: 1rem;
+            }
+
+            .team-selector {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 10px;
+                width: 100%;
+                margin: 15px 0;
+            }
+
+            .controls {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+                width: 100%;
+            }
+
+            .team-btn-small {
+                min-width: 80px;
+                padding: 6px 8px;
+                font-size: 0.8rem;
+            }
+
+            .controls button {
+                min-width: 100px;
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+
+            .image-container, .image-container img,
+            .video-container, .video-container video {
+                max-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+<audio id="wrongAnsSound" src="sounds/НЕправильныйОтвет.mp3"></audio>
+<audio id="correctAnsSound" src="sounds/правильныйОтвет.mp3"></audio>
+<audio id="showQuestion" src="sounds/открытьОкно.mp3"></audio>
+<audio id="nextRound" src="sounds/следующийРаунд.mp3"></audio>
+<audio id="background" src="sounds/background.mp3"></audio>
+<audio id="showAns" src="sounds/showAns.mp3"></audio>
+<audio id="hideAns" src="sounds/hideAns.mp3"></audio>
+<audio id="timeSnd" src="sounds/time.mp3"></audio>
+<div class="container">
+    <header>
+        <h1>Своя Игра</h1>
+        <div class="round-container">
+            <div class="round-box">
+                <div class="round-title">ТЕКУЩИЙ ТУР</div>
+                <div id="current-round">А что, если не ИБ?</div>
+            </div>
+        </div>
+
+        <div class="score-container">
+            <div class="score-box" id="team1-score">
+                <div class="team-name">Команда 1</div>
+                <div class="score-title">ОЧКИ</div>
+                <div id="score-team1">0</div>
+            </div>
+            <div class="score-box" id="team2-score">
+                <div class="team-name">Команда 2</div>
+                <div class="score-title">ОЧКИ</div>
+                <div id="score-team2">0</div>
+            </div>
+            <div class="score-box" id="team3-score">
+                <div class="team-name">Команда 3</div>
+                <div class="score-title">ОЧКИ</div>
+                <div id="score-team3">0</div>
+            </div>
+            <div class="score-box" id="team4-score">
+                <div class="team-name">Команда 4</div>
+                <div class="score-title">ОЧКИ</div>
+                <div id="score-team4">0</div>
+            </div>
+            <div class="score-box" id="team5-score">
+                <div class="team-name">Команда 5</div>
+                <div class="score-title">ОЧКИ</div>
+                <div id="score-team5">0</div>
+            </div>
+        </div>
+
+        <div class="team-controls">
+            <!--<button class="team-btn" id="switch-team">где</button>-->
+            <button class="team-btn" id="next-round">Следующий тур</button>
+        </div>
+
+        <!-- Добавь перед закрывающим </header> -->
+        <button id="enableSound"
+                style="background: #ff7700; color: #000; padding: 10px 20px; border-radius: 5px; border: none; cursor: pointer;">
+            🔈 Включить звук
+        </button>
+    </header>
+
+    <div class="game-board" id="game-board">
+        <!-- Категории и вопросы будут добавлены через JavaScript -->
+    </div>
+
+    <div class="final-message" id="final-message"></div>
+</div>
+
+<div class="modal" id="question-modal">
+    <div class="modal-content">
+        <div class="action-container">
+            <div class="close-btn" id="close-modal">✕</div>
+            <div class="category-name" id="modal-category">Категория</div>
+            <div class="point-value" id="modal-points">...</div>
+            <div class="round-indicator" id="modal-round">...</div>
+        </div>
+        <div class="team-indicator">Выберите команду</div>
+        <div class="selected-team" id="modal-team">Команда 1</div>
+        <div class="question-text" id="question-text">Текст вопроса</div>
+        <div class="image-container" id="question-image"></div>
+        <div class="video-container" id="question-video"></div>
+        <div class="answer-text" id="answer-text">Текст ответа</div>
+        <div class="image-container" id="answer-image"></div>
+
+        <div class="team-selector" id="team-selector">
+            <button class="team-btn-small team-btn-1" data-team="0">Команда 1</button>
+            <button class="team-btn-small team-btn-2" data-team="1">Команда 2</button>
+            <button class="team-btn-small team-btn-3" data-team="2">Команда 3</button>
+            <button class="team-btn-small team-btn-4" data-team="3">Команда 4</button>
+            <button class="team-btn-small team-btn-5" data-team="4">Команда 5</button>
+        </div>
+
+        <div class="controls" id="answer-controls" style="display: none;">
+            <button id="back-to-teams">Назад к выбору команды</button>
+            <button id="back-to-menu">Вернуться в меню</button> <!-- Новая кнопка -->
+            <button id="show-answer">Показать ответ</button>
+            <button id="correct-answer">Правильно (+<span id="points-value">100</span>)</button>
+            <button id="wrong-answer">Неправильно</button>
+            <button id="timer">Время</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Игровые данные: категории и вопросы для каждого тура
+        const gameRounds = [
+            // Первый тур (100-500)
+            [
+                {
+                    name: "География",
+                    questions: [
+                        {
+                            question: "Кажется, что рай, но, нет, это место существует на планете. Назовите страну и город, в котором будут находиться здания на фото.",
+                            questionImage: "images/nizhny.jpg",
+                            answer: "Россия, Нижний Новгород",
+                            points: 100
+                        },
+                        {
+                            question: "название какого государства совпадает с названием голового убора",
+                            answer: "панама",
+                            points: 200
+                        },
+                        {
+                            question: "Назовите животное-эндемик, изображенное на фото. На каком континете оно встречается? Что такое эндемик?",
+                            questionImage: "images/perry.jpg",
+                            answer: "Утконос, Австралия, Эндемики - виды, обитающие только в одном месте",
+                            points: 300
+                        },
+                        {
+                            question: "Какие 2 провинции Канады имеют одинаковые названия с породами собак?",
+                            answer: "Лабрадор и Ньюфаундлер",
+                            points: 400
+                        },
+                        {
+                            question: "Это место называют “Вратами ада”. Назовите страну, в которой находится этот газовый кратер?\nВарианты:\n" +
+                                "1) Туркменистан\n" +
+                                "2) Узбекистан\n" +
+                                "3) Иран\n" +
+                                "4) Кыргызстан\n",
+                            questionImage: "images/volcano.jpg",
+                            answer: "1. Туркменистан",
+                            points: 500
+                        }
+                    ]
+                },
+                {
+                    name: "Аниме или фильмы",
+                    questions: [
+                        {
+                            question: "Кто этот чудесный лысый мальчик?",
+                            questionImage: "images/aang.gif",
+                            answer: "Аватар Аанг",
+                            points: 100
+                        },
+                        {
+                            question: "Откуда?",
+                            questionImage: "images/heaven.jpg",
+                            answer: "сериал Яблоневый сад",
+                            answerImage: "images/edemAns.jpg",
+                            points: 200
+                        },
+                        {
+                            question: "С кем у Кати фото? В качестве ответа укажите либо имя актера, либо имя персонажа и произведение",
+                            questionImage: "images/fedya.png",
+                            answer: "Федя из сериала Кухня, Михаил Тарабукин",
+                            answerImage: "images/fedyaAns.jpg",
+                            points: 300
+                        },
+                        {
+                            question: "Угадайте произведение по эмоджи",
+                            questionImage: "images/lilo.jpg",
+                            answer: "Лило и Стич",
+                            answerImage: "images/liloAns.jpg",
+                            points: 400
+                        },
+                        {
+                            question: "Угадайте название фильма по описанию.Героиня этого фильма устроилась на работу только благодаря тому, что абсолютно ничего не знала о работодателе и выглядела белой вороной среди других кандидатов. Но потом ей пришлось пройти большой путь, чтобы соответствовать требованиям должности.",
+                            answer: "Дьявол носит Prada",
+                            answerImage: "images/devilInDisguise.jpg",
+                            points: 500
+                        }
+                    ]
+                },
+                {
+                    name: "История Нижнего Новгорода",
+                    questions: [
+                        {
+                            question: "В каком году был основан Нижний Новгород?",
+                            answer: "1221",
+                            points: 100
+                        },
+                        {
+                            question: "Какое название носил город в 1932-1990?",
+                            answer: "Горький. В честь писателя Максима Горького",
+                            answerImage: "images/gorky.jpg",
+                            points: 200
+                        },
+                        {
+                            question: "В каком году Нижегородцы организовали войско для освобождения Москвы от поляков под предводительством Кузьмы Минина и князя Дмитрия Пожарского?",
+                            questionImage: "images/minin.jpg",
+                            answer: "1661",
+                            points: 300
+                        },
+                        {
+                            question: "Этот город расположен в красивом месте, но здания здесь уродливые... всё либо лежит на боку, либо скоро рухнет. Кто из известнейших политических деятелей это сказал про Нижний Новгород?",
+                            answer: "Екатерина 2 Великая",
+                            answerImage: "images/thegreatest.jpg",
+                            points: 400
+                        },
+                        {
+                            question: "Кто из известных советских ученых пребывал в Горьком в политической ссылке?",
+                            answer: "Андрей Дмитриевич Сахаров, советский физик-теоретик, создатель водородной бомбы",
+                            answerImage: "images/saharov.jpg",
+                            points: 500
+                        }
+                    ]
+                },
+                {
+                    name: "Мемы",
+                    questions: [
+                        {
+                            question: "Кто из них сам решииит, саам решиит? Варианты A B C?",
+                            questionImage: "images/sam.png",
+                            answer: "А",
+                            points: 100
+                        },
+                        {
+                            question: "Кто это?",
+                            questionImage: "images/larili.png",
+                            answer: "Ларили Ларила",
+                            points: 200
+                        },
+                        {
+                            question: "Этот мем, зародившийся в России, появился на билборде на Таймс-сквер в Нью-Йорке в 2025 году, что это за мем?",
+                            answer: "Умный человек в очках скачать обои (Ян Топлес)",
+                            answerImage: "images/yan.jpg",
+                            points: 300
+                        },
+                        {
+                            question: "Кто это?",
+                            questionImage: "images/bin.jpg",
+                            answer: "Мистер Бин",
+                            points: 400
+                        },
+                        {
+                            question: "До какого дня недели бабушка обещала довести информацию до Лукашенко?",
+                            questionImage: "images/luka.jpg",
+                            answer: "до понедельника",
+                            points: 500
+                        }
+                    ]
+                },
+                {
+                    name: "Рандом приколы онлайн",
+                    questions: [
+                        {
+                            question: "На железных дорогах Японии эту работу выполняют «толкатели». Чем они занимаются?",
+                            answer: "Запихивают людей в вагоны",
+                            points: 100
+                        },
+                        {
+                            question: "В 2011 году на спектакле в лондонском театре Barbican зрителям вместо кресел предлагались кровати, а завершалась программа утренним завтраком. Как назывался спектакль?",
+                            questionImage: "",
+                            answer: "Колыбельная",
+                            points: 200
+                        },
+                        {
+                            question: "В карельской сказке волшебный жернов мог намолоть все, что захочешь. Оправляясь рыбачить, богач взял жернов и велел намолоть этого, да побольше. От тяжести лодка утонула, но жернов и на дне моря продолжал молоть. Что же?",
+                            answer: "Соль",
+                            points: 300
+                        },
+                        {
+                            question: "Мэдж Уоттс считала, что брак ее сестры, Агаты Кристи, не будет удачным, вот и прислала невесте с десяток этих аксессуаров. Оказалась неправа.",
+                            answer: "Носовые платки",
+                            points: 400
+                        },
+                        {
+                            question: "«Тому удивляется вся Европа, какая у полковника обширная...» Полковник ничуть не смутился и ответил автору Козьме Пруткову: «Чему удивляться? Обыкновенная...»",
+                            answer: "Шляпа",
+                            points: 500
+                        }
+                    ]
+                }
+            ],
+
+            // Второй тур (200-1000)
+            [
+                {
+                    name: "Сети от Александра",
+                    questions: [
+                        {
+                            question: "Какой протокол преобразует доменные имена (например, google.com) в IP-адреса?\n" +
+                                "A) HTTP\n" +
+                                "B) FTP\n" +
+                                "C) DNS\n" +
+                                "D) TCP",
+                            answer: "C) DNS",
+                            points: 200
+                        },
+                        {
+                            question: "Какое устройство соединяет компьютеры в локальной сети и передаёт данные между ними?\n" +
+                                "A) Модем\n" +
+                                "B) Свитч (коммутатор)\n" +
+                                "C) Жёсткий диск\n" +
+                                "D) Видеокарта",
+                            answer: "B) Свитч (коммутатор)",
+                            points: 400
+                        },
+                        {
+                            question: "Чем TCP отличается от UDP? (Выберите один главный вариант)\n" +
+                                "A) TCP гарантирует доставку пакетов, UDP — нет\n" +
+                                "B) UDP использует только порт 80\n" +
+                                "C) TCP работает только в беспроводных сетях\n" +
+                                "D) UDP шифрует все передаваемые данные",
+                            answer: "A) TCP гарантирует доставку пакетов, UDP — нет",
+                            points: 600
+                        },
+                        {
+                            question: "Какой ключевой плюс использования DHCP в локальной сети вместо ручной настройки IP?\n" +
+                                "A) Увеличивает скорость интернет-соединения\n" +
+                                "B) Автоматически назначает IP-адреса, избегая конфликтов\n" +
+                                "C) Повышает безопасность передачи данных\n" +
+                                "D) Позволяет изменять MAC-адреса устройств",
+                            answer: "B) Автоматически назначает IP-адреса, избегая конфликтов",
+                            points: 800
+                        },
+                        {
+                            question: "На каком уровне модели OSI происходит шифрование данных (например, с помощью TLS/SSL), и какие ещё ключевые функции выполняются на этом уровне? Варианты ответов:\n" +
+                                "A) Физический уровень – передача битов, модуляция сигнала, синхронизация.\n" +
+                                "B) Сетевой уровень – маршрутизация, логическая адресация (IP), фрагментация пакетов.\n" +
+                                "C) Представительский уровень – шифрование, сжатие данных, преобразование форматов.\n" +
+                                "D) Прикладной уровень – взаимодействие с пользовательскими приложениями (HTTP, FTP, SMTP).",
+                            answer: "C) Представительский уровень – шифрование, сжатие данных, преобразование форматов.\n",
+                            points: 1000
+                        }
+                    ]
+                },
+                {
+                    name: "Реверс от Данилы",
+                    questions: [
+                        {
+                            question: "Что делает дизассемблер?\n" +
+                                "1. Переводит машинный код в команды ассемблера\n" +
+                                "2. Переводит команды ассемблера в машинный код\n" +
+                                "3. Переводит исходный код в байт-код\n" +
+                                "4. Переводит исходный код в команды ассемблера",
+                            answer: "1. Переводит машинный код в команды ассемблера",
+                            points: 200
+                        },
+                        {
+                            question: "Что такое машинный код?\n" +
+                                "1. Последовательность сигналов для работы жёсткого диска\n" +
+                                "2. Код, написанный ChatGPT\n" +
+                                "3. Последовательность инструкций для процессора\n" +
+                                "4. Специальный язык, на котором пишут драйверы устройств",
+                            answer: "3. Последовательность инструкций для процессора",
+                            points: 400
+                        },
+                        {
+                            question: "Как называется процесс, при котором исполняемый файл пытаются восстановить до исходного кода высокого уровня?\n" +
+                                "1. Ассеблирование\n" +
+                                "2. Декомпиляция\n" +
+                                "3. Интерпретация\n" +
+                                "4. Компиляция",
+                            answer: "2. Декомпиляция",
+                            points: 600
+                        },
+                        {
+                            question: "Что обычно ищут реверс-инженеры в исполняемом файле, чтобы отключить проверку лицензии или пароль?\n" +
+                                "1. Вызовы функций стандартной библиотеки printf или scanf\n" +
+                                "2. Машинные инструкции условного перехода (JE, JNE, JZ, JNZ)\n" +
+                                "3. Таблицы символов с именами переменных\n" +
+                                "4. Константы с графикой интерфейса программы",
+                            answer: "2. Машинные инструкции условного перехода (JE, JNE, JZ, JNZ)",
+                            points: 800
+                        },
+                        {
+                            question: "Какой инструмент реверс-инженер использует для динамического анализа?\n" +
+                                "1. Дизассемблер\n" +
+                                "2. Отладчик\n" +
+                                "3. Сниффер\n" +
+                                "4. Профайлер",
+                            answer: "2. Отладчик",
+                            points: 1000
+                        }
+                    ]
+                },
+                {
+                    name: "Стереотипы",
+                    questions: [
+                        {
+                            question: "Какой напиток считается «топливом» программиста?",
+                            answer: "Кофе",
+                            points: 200
+                        },
+                        {
+                            question: "Все ли айтишники – интроверты?",
+                            answer: "Нет, среди них есть и общительные экстраверты.",
+                            points: 400
+                        },
+                        {
+                            question: "Если айтишник говорит \"Это фича, а не баг\", это значит...",
+                            answer: "\"Я не хочу это чинить\"",
+                            points: 600
+                        },
+                        {
+                            question: "Назвите магическое число в IT",
+                            answer: "2^8 = 256",
+                            points: 800
+                        },
+                        {
+                            question: "За какой период времени был создан JavaScript?",
+                            answer: "за 10 дней",
+                            points: 1000
+                        },
+                    ]
+                },
+                {
+                    name: "ОСи",
+                    questions: [
+                        {
+                            question: "почему регулярное установка обновлений операционной системы (патчей) считается ОСНОВНЫМ методом защиты?\n" +
+                                "a) Обновления всегда добавляют новые полезные функции, делая ОС удобнее.\n" +
+                                "b) Обновления часто содержат исправления критических уязвимостей, которыми могут воспользоваться злоумышленники.\n" +
+                                "c) Обновления ускоряют работу компьютера за счет оптимизации кода.\n" +
+                                "d) Обновления необходимы только для активации новой лицензии на ПО",
+                            answer: "b) Обновления часто содержат исправления критических уязвимостей, которыми могут воспользоваться злоумышленники.",
+                            points: 200
+                        },
+                        {
+                            question: "Какой принцип безопасности ОС НАИБОЛЕЕ ЭФФЕКТИВЕН для минимизации ущерба при компрометации учетной записи?\n" +
+                                "a) Использование длинных и сложных паролей.\n" +
+                                "b) Регулярное обновление операционной системы.\n" +
+                                "c) Принцип минимальных привилегий.\n" +
+                                "d) Включение встроенного брандмауэра ОС.",
+                            answer: "c) Принцип минимальных привилегий.",
+                            points: 400
+                        },
+                        {
+                            question: "Вы настроили полнодисковое шифрование на своем сервере. ГДЕ безопаснее всего хранить ключ восстановления, чтобы минимизировать риск его утери или компрометации?\n" +
+                                "a) В текстовом файле на рабочем столе сервера (так удобно и быстро доступно).\n" +
+                                "b) В облачном хранилище (Google Drive, Яндекс.Диск).\n" +
+                                "c) В виде QR-кода, приклеенного к монитору вашей машины.\n" +
+                                "d) На  зашифрованной USB-флешке.\n",
+                            answer: "d) На  зашифрованной USB-флешке.",
+                            points: 600
+                        },
+                        {
+                            question: "Какой механизм безопасности ОС непосредственно реализует модель принудительного контроля доступа (Mandatory Access Control - MAC), строго разделяя процессы и ресурсы на основе централизованной политики безопасности?\n" +
+                                "a) Контроль учетных записей пользователей (UAC) в Windows.\n" +
+                                "b) Механизм AppArmor в Linux.\n" +
+                                "c) Диспетчер задач (Task Manager).\n" +
+                                "d) Встроенный брандмауэр Windows Defender Firewall.",
+                            answer: "b) Механизм AppArmor в Linux.",
+                            points: 800
+                        },
+                        {
+                            question: "В процессе расследования инцидента вы обнаружили процесс, который не отображается в ps или top, но занимает ресурсы системы. Какой тип вредоносного ПО может вести себя так?\n" +
+                                "A) Руткит\n" +
+                                "B) Логгер\n" +
+                                "C) Троян\n" +
+                                "D) Сниффер\n",
+                            answer: "A) Руткит",
+                            points: 1000
+                        }
+                    ]
+                },
+                {
+                    name: "Крипта от Максима",
+                    questions: [
+                        {
+                            question: "Что такое конфиденциальность?\n" +
+                                "а) Сокрытие информации\n" +
+                                "б) Сохранение информации\n" +
+                                "в) Ограничение доступа к информации\n" +
+                                "г) Авторизация информации",
+                            answer: "в) Ограничение доступа к информации",
+                            points: 200
+                        },
+                        {
+                            question: "Что такое AES?\n" +
+                                "а) алгоритм подписи\n" +
+                                "б) алгоритм шифрования\n" +
+                                "в) алгоритм исправления ошибок\n" +
+                                "г) алгоритм доказательства с нулевым разглашением\n",
+                            answer: "б) алгоритм шифрования",
+                            points: 400
+                        },
+                        {
+                            question: "Что из этого является аббревиатурой режима блочного шифрования?\n" +
+                                "а) AES\n" +
+                                "б) GCD\n" +
+                                "в) GCM\n" +
+                                "г) EDC",
+                            answer: "в) GCM",
+                            points: 600
+                        },
+                        {
+                            question: "Каким свойством обладает произведение числа и его обратного по некоему модулю?\n" +
+                                "а) Равно 1\n" +
+                                "б) Делится на этот модуль\n" +
+                                "в) Не имеет общих делителей с данными числами\n" +
+                                "г) Имеет остаток 1 по этому модулю",
+                            answer: "г) Имеет остаток 1 по этому модулю",
+                            points: 800
+                        },
+                        {
+                            question: "Назовите функцию Эйлера от 24\n" +
+                                "а) 8\n" +
+                                "б) 4\n" +
+                                "в) 12\n" +
+                                "г) 9\n",
+                            answer: "а) 8",
+                            points: 1000
+                        }
+                    ]
+                }
+            ]
+        ];
+
+        // Элементы DOM
+        const gameBoard = document.getElementById('game-board');
+        const questionModal = document.getElementById('question-modal');
+        const questionText = document.getElementById('question-text');
+        const answerText = document.getElementById('answer-text');
+        const questionImage = document.getElementById('question-image');
+        const questionVideo = document.getElementById('question-video');
+        const answerImage = document.getElementById('answer-image');
+        const modalCategory = document.getElementById('modal-category');
+        const modalPoints = document.getElementById('modal-points');
+        const modalRound = document.getElementById('modal-round');
+        const modalTeam = document.getElementById('modal-team');
+        const pointsValue = document.getElementById('points-value');
+        const showAnswerBtn = document.getElementById('show-answer');
+        const correctAnswerBtn = document.getElementById('correct-answer');
+        const wrongAnswerBtn = document.getElementById('wrong-answer');
+        const closeModalBtn = document.getElementById('close-modal');
+        const scoreTeam1 = document.getElementById('score-team1');
+        const scoreTeam2 = document.getElementById('score-team2');
+        const scoreTeam3 = document.getElementById('score-team3');
+        const scoreTeam4 = document.getElementById('score-team4');
+        const scoreTeam5 = document.getElementById('score-team5');
+        const finalMessage = document.getElementById('final-message');
+        const currentRound = document.getElementById('current-round');
+        const multiplier = document.getElementById('multiplier');
+        //const switchTeamBtn = document.getElementById('switch-team');
+        const nextRoundBtn = document.getElementById('next-round');
+        const team1ScoreBox = document.getElementById('team1-score');
+        const team2ScoreBox = document.getElementById('team2-score');
+        const team3ScoreBox = document.getElementById('team3-score');
+        const team4ScoreBox = document.getElementById('team4-score');
+        const team5ScoreBox = document.getElementById('team5-score');
+        const teamSelector = document.getElementById('team-selector');
+        const answerControls = document.getElementById('answer-controls');
+        const teamButtons = document.querySelectorAll('.team-btn-small');
+        const backToTeamsBtn = document.getElementById('back-to-teams');
+        const backToMenuBtn = document.getElementById('back-to-menu'); // Новая кнопка
+        const timeBtn = document.getElementById('timer'); // Новая кнопка
+
+        const backgroundSnd = document.getElementById('background');
+        const showQuestionSnd = document.getElementById('showQuestion');
+        const nextRoundSnd = document.getElementById('nextRound');
+        const wrongAnsSnd = document.getElementById('wrongAnsSound');
+        const correctAnsSnd = document.getElementById('correctAnsSound');
+        const showAnsSnd = document.getElementById('showAns');
+        const hideAnsSnd = document.getElementById('hideAns');
+        const timeSnd = document.getElementById('timeSnd');
+
+        // Переменные состояния игры
+        let scores = [0, 0, 0, 0, 0]; // [команда1, команда2, команда3, команда4, команда5]
+        let currentQuestion = null;
+        let answeredQuestions = 0;
+        let currentRoundNum = 0; // 0 - первый тур, 1 - второй
+        let currentTeam = 0; // 0-4
+        let roundFinished = false;
+        let usedQuestions = new Set();
+        let answeringTeam = null; // Команда, отвечающая на текущий вопрос
+
+        // Инициализация игрового поля
+        function initGameBoard() {
+            const enableSoundBtn = document.getElementById('enableSound');
+            enableSoundBtn.addEventListener('click', () => {
+                backgroundSnd.play().catch(e => console.error("Ошибка воспроизведения:", e));
+                enableSoundBtn.style.display = 'none'; // Скрыть кнопку после нажатия
+            });
+
+            gameBoard.innerHTML = '';
+
+            const roundData = gameRounds[currentRoundNum];
+
+            // Создаем заголовки категорий
+            roundData.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'category';
+                categoryElement.textContent = category.name;
+                gameBoard.appendChild(categoryElement);
+            });
+
+            // Создаем ячейки вопросов
+            for (let i = 0; i < 5; i++) {
+                roundData.forEach((category, catIndex) => {
+                    const question = category.questions[i];
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'question-cell';
+
+                    questionElement.innerHTML = `<span>${question.points}</span>`;
+
+                    questionElement.dataset.category = catIndex;
+                    questionElement.dataset.question = i;
+
+                    // Проверка, использован ли вопрос
+                    const questionKey = `${currentRoundNum}-${catIndex}-${i}`;
+                    if (usedQuestions.has(questionKey)) {
+                        questionElement.classList.add('used');
+                    }
+
+                    questionElement.addEventListener('click', () => {
+                        if (!questionElement.classList.contains('used') && !roundFinished) {
+                            showQuestion(category, question, catIndex, i);
+                        }
+                    });
+
+                    gameBoard.appendChild(questionElement);
+                });
+            }
+
+            updateRoundTitle();
+            updateScore();
+            updateActiveTeam();
+        }
+
+        // Обновить название тура
+        function updateRoundTitle() {
+            switch (currentRoundNum) {
+                case 0:
+                    currentRound.textContent = "А что, если не ИБ?";
+                    multiplier.textContent = "x1";
+                    break;
+                case 1:
+                    currentRound.textContent = "Все-таки ИБ !";
+                    multiplier.textContent = "x3";
+                    break;
+            }
+        }
+
+        // Показать вопрос
+        function showQuestion(category, question, catIndex, questionIndex) {
+            backgroundSnd.pause();
+            showQuestionSnd.play() // play sound
+
+            currentQuestion = {category, question, catIndex, questionIndex};
+            answeringTeam = null;
+
+            modalCategory.textContent = category.name;
+            modalPoints.textContent = question.points;
+            modalRound.textContent = `Тур ${currentRoundNum + 1}`;
+            pointsValue.textContent = question.points;
+
+            // Очистить предыдущие медиа-элементы
+            questionImage.innerHTML = '';
+            questionVideo.innerHTML = '';
+            questionImage.style.display = 'none';
+            questionVideo.style.display = 'none';
+            questionText.style.display = 'none';
+
+            // Скрыть ответы
+            answerText.style.display = 'none';
+            answerImage.innerHTML = '';
+            answerImage.style.display = 'none';
+            showAnswerBtn.textContent = 'Показать ответ';
+
+            // Скрыть/показать элементы в зависимости от типа вопроса
+            if (question.questionImage) {
+                // Вопрос с изображением
+                questionImage.innerHTML = `<img src="${question.questionImage}" alt="Вопрос">`;
+                questionImage.style.display = 'block';
+            }
+
+            if (question.question.match(/\.(mp4|webm|mov|avi)$/i)) {
+                // Вопрос с видео
+                questionVideo.innerHTML = `
+                                <video controls autoplay muted>
+                                    <source src="${question.question}" type="video/mp4">
+                                    Ваш браузер не поддерживает видео.
+                                </video>
+                            `;
+                questionVideo.style.display = 'block';
+            }
+
+            // Текстовый вопрос
+            questionText.textContent = question.question;
+            questionText.style.display = 'block';
+
+            // Показать выбор команды, скрыть кнопки ответа
+            teamSelector.style.display = 'flex';
+            modalTeam.style.display = 'none';
+            answerControls.style.display = 'none';
+
+            questionModal.classList.add('active');
+        }
+
+        // Обновить счет
+        function updateScore() {
+            scoreTeam1.textContent = scores[0];
+            scoreTeam2.textContent = scores[1];
+            scoreTeam3.textContent = scores[2];
+            scoreTeam4.textContent = scores[3];
+            scoreTeam5.textContent = scores[4];
+
+            if (answeredQuestions === 25 && currentRoundNum === 2) {
+                showFinalMessage();
+            }
+        }
+
+        // Обновить активную команду
+        function updateActiveTeam() {
+            const allTeams = [team1ScoreBox, team2ScoreBox, team3ScoreBox, team4ScoreBox, team5ScoreBox];
+            allTeams.forEach((teamBox, index) => {
+                if (index === currentTeam) {
+                    teamBox.classList.add('active');
+                } else {
+                    teamBox.classList.remove('active');
+                }
+            });
+        }
+
+        // Перейти к следующему туру
+        function nextRound() {
+            nextRoundSnd.play() // play sound
+            if (currentRoundNum < 2) {
+                currentRoundNum++;
+                answeredQuestions = 0;
+                roundFinished = false;
+                initGameBoard();
+
+                // Обновить состояние кнопки
+                if (currentRoundNum === 1) {
+                    nextRoundBtn.textContent = "Завершить игру";
+                }
+            } else {
+                // Если это последний тур
+                roundFinished = true;
+                showFinalMessage();
+            }
+        }
+
+        // Пометить вопрос как использованный
+        function markQuestionAsUsed() {
+            const questionElements = document.querySelectorAll('.question-cell');
+            const targetElement = Array.from(questionElements).find(el =>
+                parseInt(el.dataset.category) === currentQuestion.catIndex &&
+                parseInt(el.dataset.question) === currentQuestion.questionIndex
+            );
+
+            if (targetElement) {
+                targetElement.classList.add('used');
+
+                // Сохраняем использованный вопрос
+                const questionKey = `${currentRoundNum}-${currentQuestion.catIndex}-${currentQuestion.questionIndex}`;
+                usedQuestions.add(questionKey);
+            }
+        }
+
+        // Показать финальное сообщение
+        function showFinalMessage() {
+            // Найти команду с максимальным счетом
+            const maxScore = Math.max(...scores);
+            const winningTeams = scores.map((score, index) => score === maxScore ? index : -1)
+                .filter(index => index !== -1);
+
+            let message;
+
+            if (winningTeams.length === 1) {
+                message = `Победила Команда ${winningTeams[0] + 1}! Счет: ${scores.join(' : ')}`;
+            } else if (winningTeams.length > 1) {
+                const teamsList = winningTeams.map(t => `Команда ${t + 1}`).join(' и ');
+                message = `Ничья между ${teamsList}! Счет: ${scores.join(' : ')}`;
+            } else {
+                message = `Игра завершена! Счет: ${scores.join(' : ')}`;
+            }
+
+            finalMessage.innerHTML = `
+                            <div>Игра завершена!</div>
+                            <div style="font-size: 3rem; margin: 20px 0; color: #ff7700;">${message}</div>
+                            <div>Поздравляем победителей!</div>
+                        `;
+
+            // Деактивировать игровое поле
+            roundFinished = true;
+        }
+
+        timeBtn.addEventListener('click', () => {
+            timeSnd.play();
+        })
+
+        // Обработчики событий
+        showAnswerBtn.addEventListener('click', () => {
+            if (answerText.style.display === 'none' && answerImage.style.display === 'none') {
+                showAnsSnd.play();
+                // Показать ответ
+                if (currentQuestion.question.answerImage) {
+                    answerImage.innerHTML = `<img src="${currentQuestion.question.answerImage}" alt="Ответ">`;
+                    answerImage.style.display = 'block';
+                }
+
+                if (currentQuestion.question.answer.match(/\.(mp4|webm|mov|avi)$/i)) {
+                    // Вопрос с видео
+                    questionVideo.innerHTML = `
+                                <video controls autoplay muted>
+                                    <source src="${currentQuestion.question.answer}" type="video/mp4">
+                                    Ваш браузер не поддерживает видео.
+                                </video>
+                            `;
+                    questionVideo.style.display = 'block';
+                }
+
+                answerText.textContent = currentQuestion.question.answer;
+                answerText.style.display = 'block';
+
+                showAnswerBtn.textContent = 'Скрыть ответ';
+            } else {
+                hideAnsSnd.play();
+                // Скрыть ответ
+                answerText.style.display = 'none';
+                answerImage.style.display = 'none';
+                showAnswerBtn.textContent = 'Показать ответ';
+            }
+        });
+
+        backToTeamsBtn.addEventListener('click', () => {
+            hideAnsSnd.play();
+            teamSelector.style.display = 'flex';
+            modalTeam.style.display = 'none';
+            answerControls.style.display = 'none';
+            answeringTeam = null;
+        });
+
+        // Обработчик новой кнопки "Вернуться в меню"
+        backToMenuBtn.addEventListener('click', () => {
+            hideAnsSnd.play();
+            // Скрываем элементы ответа
+            answerText.style.display = 'none';
+            answerImage.style.display = 'none';
+            showAnswerBtn.textContent = 'Показать ответ';
+
+            // Возвращаемся к выбору команды
+            teamSelector.style.display = 'flex';
+            modalTeam.style.display = 'none';
+            answerControls.style.display = 'none';
+            answeringTeam = null;
+
+            // Закрываем модальное окно без пометки вопроса
+            questionModal.classList.remove('active');
+            backgroundSnd.play();
+        });
+
+        correctAnswerBtn.addEventListener('click', () => {
+            if (currentQuestion && answeringTeam !== null) {
+                correctAnsSnd.play() // play sound
+
+                const points = currentQuestion.question.points;
+                scores[answeringTeam] += points;
+
+                markQuestionAsUsed();
+                answeredQuestions++;
+                updateScore();
+                questionModal.classList.remove('active');
+                backgroundSnd.play();
+
+                // Проверить завершение раунда
+                if (answeredQuestions === 25) {
+                    roundFinished = true;
+                    if (currentRoundNum === 2) {
+                        showFinalMessage();
+                    }
+                }
+            }
+        });
+
+        wrongAnswerBtn.addEventListener('click', () => {
+            if (currentQuestion && answeringTeam !== null) {
+                wrongAnsSnd.play() // play sound
+
+                markQuestionAsUsed();
+                answeredQuestions++;
+                updateScore();
+                questionModal.classList.remove('active');
+                backgroundSnd.play();
+
+                // Проверить завершение раунда
+                if (answeredQuestions === 25) {
+                    roundFinished = true;
+                    if (currentRoundNum === 2) {
+                        showFinalMessage();
+                    }
+                }
+            }
+        });
+
+        // Обработчики выбора команды
+        teamButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                hideAnsSnd.play();
+                answeringTeam = parseInt(button.dataset.team);
+                modalTeam.textContent = `Команда ${answeringTeam + 1}`;
+                modalTeam.style.display = 'block';
+                teamSelector.style.display = 'none';
+                answerControls.style.display = 'flex';
+            });
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            hideAnsSnd.play();
+            questionModal.classList.remove('active');
+            backgroundSnd.play();
+        });
+
+        // switchTeamBtn.addEventListener('click', () => {
+        //     currentTeam = (currentTeam + 1) % 5;
+        //     updateActiveTeam();
+        // });
+
+        nextRoundBtn.addEventListener('click', () => {
+            if (answeredQuestions === 25 || currentRoundNum === 2) {
+                nextRound();
+            } else {
+                if (confirm(`Вы уверены, что хотите перейти к следующему туру? Неотвеченные вопросы (${25 - answeredQuestions}) будут пропущены.`)) {
+                    nextRound();
+                }
+            }
+        });
+
+        // Инициализация игры
+        initGameBoard();
+    });
+</script>
+</body>
+</html>
