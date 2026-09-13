@@ -75,46 +75,6 @@
     });
   }));
 
-  /* ---------- Схемы битв: пошаговое переключение ---------- */
-  document.querySelectorAll('.battle').forEach((battle) => {
-    const svg = battle.querySelector('.battle__svg');
-    const steps = [...battle.querySelectorAll('.step')];
-    const layers = [...svg.querySelectorAll('.ph')];
-
-    const setPhase = (phase) => {
-      svg.dataset.phase = phase;
-      layers.forEach((l) => {
-        const min = Number(l.dataset.min);
-        const on = phase >= min;
-        const wasOn = !l.classList.contains('is-off');
-        l.classList.toggle('is-off', !on);
-        l.classList.toggle('is-on', on && !wasOn && min === phase);
-      });
-      steps.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.phase) === phase));
-    };
-    layers.forEach((l) => l.classList.toggle('is-off', Number(l.dataset.min) > 1));
-
-    steps.forEach((s) => s.addEventListener('click', () => setPhase(Number(s.dataset.phase))));
-
-    // автопрокрутка шагов, когда схема попадает в кадр
-    let timer = null;
-    const bio = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && !timer && !reduceMotion) {
-          let p = 1;
-          timer = setInterval(() => {
-            p += 1;
-            if (p > steps.length) { clearInterval(timer); timer = null; return; }
-            setPhase(p);
-          }, 1800);
-        }
-      });
-    }, { threshold: 0.5 });
-    bio.observe(svg);
-    // клик пользователя останавливает автопоказ
-    steps.forEach((s) => s.addEventListener('click', () => { if (timer) { clearInterval(timer); timer = null; } }));
-  });
-
   /* ---------- Лента наследия: перетаскивание мышью ---------- */
   const track = document.getElementById('legacy-track');
   let dragging = false, startX = 0, startLeft = 0;

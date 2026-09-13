@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Россов усердный защитник — инфографика об Александре Невском</title>
-  <meta name="description" content="Интерактивная инфографика: жизнь и деяния князя Александра Невского и ключевые события его эпохи.">
+  <meta name="description" content="Инфографика: основные этапы жизни князя Александра Невского и ключевые события его эпохи.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,10 +50,7 @@
   <ul class="nav__links" id="nav-links">
     <li><a href="#epoch">Эпоха</a></li>
     <li><a href="#timeline">Хроника</a></li>
-    <li><a href="#battles">Битвы</a></li>
-    <li><a href="#choice">Меч и щит</a></li>
     <li><a href="#legacy">Наследие</a></li>
-    <li><a href="#view">Мой взгляд</a></li>
   </ul>
 </nav>
 
@@ -66,7 +63,7 @@
 
   <div class="hero__inner container">
     <div class="hero__text">
-      <p class="eyebrow reveal">Практическое задание к лекции · инфографика</p>
+      <p class="eyebrow reveal">Инфографика · XIII век</p>
       <h1 class="reveal">Россов <em>усердный</em> защитник</h1>
       <p class="hero__sub reveal">Александр Ярославич Невский <span class="years">1221 — 1263</span></p>
       <p class="hero__lead reveal">
@@ -317,7 +314,6 @@
           <svg class="tl__icon"><use href="#i-ship"/></svg>
           <h3>Невская битва</h3>
           <p>Шведы высадились в устье Ижоры. Александр ударил внезапно, не дожидаясь подмоги, и «возложил печать на лицо» их предводителя копьём. Отсюда — прозвище <b>Невский</b>.</p>
-          <a class="tl__link" href="#battles">Схема битвы ↓</a>
         </div>
       </li>
       <li class="tl__item reveal" data-kind="life">
@@ -334,7 +330,6 @@
           <svg class="tl__icon"><use href="#i-ice"/></svg>
           <h3>Ледовое побоище</h3>
           <p>На льду Чудского озера рыцарский «клин» упёрся в берег и был зажат с флангов. Псков освобождён, орден отказался от захваченных земель.</p>
-          <a class="tl__link" href="#battles">Схема битвы ↓</a>
         </div>
       </li>
       <li class="tl__item reveal" data-kind="life">
@@ -413,194 +408,6 @@
   </div>
 </section>
 
-<!-- ===== БИТВЫ ===== -->
-<section class="section" id="battles">
-  <div class="container">
-    <p class="eyebrow reveal">Две победы</p>
-    <h2 class="reveal">Как побеждал Невский</h2>
-    <p class="section__lead reveal">Не числом, а внезапностью и выбором места. Нажимайте на шаги — схема оживёт.</p>
-
-    <div class="battles">
-      <!-- Невская битва -->
-      <article class="battle reveal" data-battle="neva">
-        <header class="battle__head">
-          <div>
-            <h3>Невская битва</h3>
-            <p class="battle__date">15 июля 1240 · устье Ижоры</p>
-          </div>
-          <div class="battle__vs"><span class="vs vs--rus">Новгород</span><span>vs</span><span class="vs vs--west">Швеция</span></div>
-        </header>
-
-        <svg viewBox="0 0 600 340" class="battle__svg" data-phase="1" role="img" aria-label="Схема Невской битвы">
-          <defs>
-            <marker id="arr-rus" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f3d38a"/></marker>
-            <marker id="arr-en" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3e8"/></marker>
-          </defs>
-          <rect width="600" height="340" fill="#15301f"/>
-          <!-- Нева -->
-          <path d="M-10 60 C120 40 260 90 400 70 C500 55 560 40 620 60 L620 150 C540 140 470 150 400 165 C260 190 120 140 -10 160 Z" fill="#1d4f7a"/>
-          <text x="470" y="105" class="b-lbl b-lbl--water">Нева</text>
-          <!-- Ижора -->
-          <path d="M150 340 C170 260 190 220 210 160" fill="none" stroke="#1d4f7a" stroke-width="26"/>
-          <text x="112" y="270" class="b-lbl b-lbl--water">Ижора</text>
-          <!-- шведские корабли -->
-          <g class="ph" data-min="1">
-            <g class="ship" transform="translate(250 120)"><path d="M0 8 L40 8 L34 18 L6 18 Z" fill="#4fb3e8"/><path d="M20 -8 V8" stroke="#dbeeff" stroke-width="2"/><path d="M20 -8 L36 4 L20 6Z" fill="#dbeeff"/></g>
-            <g class="ship" transform="translate(300 128)"><path d="M0 8 L40 8 L34 18 L6 18 Z" fill="#4fb3e8"/><path d="M20 -8 V8" stroke="#dbeeff" stroke-width="2"/><path d="M20 -8 L36 4 L20 6Z" fill="#dbeeff"/></g>
-            <g class="ship" transform="translate(350 132)"><path d="M0 8 L40 8 L34 18 L6 18 Z" fill="#4fb3e8"/><path d="M20 -8 V8" stroke="#dbeeff" stroke-width="2"/><path d="M20 -8 L36 4 L20 6Z" fill="#dbeeff"/></g>
-            <text x="300" y="112" class="b-lbl b-lbl--west" text-anchor="middle">шнеки</text>
-            <!-- лагерь -->
-            <g class="camp" transform="translate(240 190)">
-              <path d="M0 40 L20 5 L40 40Z" fill="#4fb3e8"/><path d="M50 40 L70 5 L90 40Z" fill="#4fb3e8"/><path d="M100 40 L120 5 L140 40Z" fill="#4fb3e8"/>
-              <path d="M25 60 L45 25 L65 60Z" fill="#4fb3e8" opacity=".8"/><path d="M75 60 L95 25 L115 60Z" fill="#4fb3e8" opacity=".8"/>
-            </g>
-            <text x="310" y="275" class="b-lbl b-lbl--west" text-anchor="middle">шведский лагерь</text>
-          </g>
-          <!-- марш Александра -->
-          <g class="ph" data-min="2">
-            <path class="draw" d="M590 300 C520 300 470 280 430 250" fill="none" stroke="#f3d38a" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arr-rus)"/>
-            <text x="560" y="325" class="b-lbl b-lbl--rus" text-anchor="end">из Новгорода · марш-бросок</text>
-          </g>
-          <!-- удар конницы и пешие -->
-          <g class="ph" data-min="3">
-            <path class="draw" d="M430 245 C400 230 380 220 355 215" fill="none" stroke="#f3d38a" stroke-width="5" marker-end="url(#arr-rus)"/>
-            <path class="draw" d="M430 250 C420 205 410 175 390 150" fill="none" stroke="#f3d38a" stroke-width="5" marker-end="url(#arr-rus)"/>
-            <text x="440" y="200" class="b-lbl b-lbl--rus">конница — в лагерь</text>
-            <text x="400" y="145" class="b-lbl b-lbl--rus">пешие — к кораблям</text>
-          </g>
-          <!-- отход -->
-          <g class="ph" data-min="4">
-            <path class="draw" d="M270 150 C220 130 160 110 90 100" fill="none" stroke="#4fb3e8" stroke-width="4" stroke-dasharray="6 6" marker-end="url(#arr-en)"/>
-            <text x="90" y="90" class="b-lbl b-lbl--west">отход к морю</text>
-          </g>
-        </svg>
-
-        <ol class="steps" data-for="neva">
-          <li class="step is-active" data-phase="1"><b>1</b> Шведы высаживаются в устье Ижоры и ставят лагерь, корабли — у берега.</li>
-          <li class="step" data-phase="2"><b>2</b> Александр, не дожидаясь войск отца, идёт с дружиной форсированным маршем.</li>
-          <li class="step" data-phase="3"><b>3</b> Внезапный удар: конница врубается в лагерь, пешие вдоль берега отрезают путь к кораблям.</li>
-          <li class="step" data-phase="4"><b>4</b> Шведы грузят убитых на шнеки и уходят. Потери новгородцев — около 20 человек.</li>
-        </ol>
-        <div class="battle__facts">
-          <div><b>Внезапность</b><span>главное оружие</span></div>
-          <div><b>6</b><span>героев названы по именам в летописи</span></div>
-          <div><b>19 лет</b><span>возраст князя</span></div>
-        </div>
-      </article>
-
-      <!-- Ледовое побоище -->
-      <article class="battle reveal" data-battle="ice">
-        <header class="battle__head">
-          <div>
-            <h3>Ледовое побоище</h3>
-            <p class="battle__date">5 апреля 1242 · Чудское озеро</p>
-          </div>
-          <div class="battle__vs"><span class="vs vs--rus">Русь</span><span>vs</span><span class="vs vs--west">Ливонский орден</span></div>
-        </header>
-
-        <svg viewBox="0 0 600 340" class="battle__svg" data-phase="1" role="img" aria-label="Схема Ледового побоища">
-          <rect width="600" height="340" fill="#dfeefb"/>
-          <g opacity=".35" fill="none" stroke="#9cc4e8" stroke-width="1"><path d="M40 20 L120 80 L90 140M300 10 L330 70 L410 90M480 200 L520 260 L470 300M150 250 L200 300"/></g>
-          <!-- берег -->
-          <path d="M470 0 C500 60 540 100 520 180 C505 240 560 300 540 340 L600 340 L600 0 Z" fill="#3b5a3a"/>
-          <text x="565" y="180" class="b-lbl b-lbl--dark" text-anchor="middle" transform="rotate(90 565 180)">восточный берег</text>
-          <circle cx="505" cy="128" r="9" fill="#5a4a3a"/><text x="493" y="112" class="b-lbl b-lbl--dark small">Вороний камень</text>
-          <!-- русские полки -->
-          <g class="ph" data-min="1">
-            <rect x="392" y="60" width="76" height="60" rx="6" fill="#c8202f"/><text x="430" y="95" class="b-lbl b-lbl--white" text-anchor="middle">правая рука</text>
-            <rect x="415" y="150" width="30" height="40" rx="6" fill="#c8202f" opacity=".7"/><text x="430" y="212" class="b-lbl b-lbl--dark" text-anchor="middle">чело</text>
-            <rect x="392" y="230" width="76" height="60" rx="6" fill="#c8202f"/><text x="430" y="265" class="b-lbl b-lbl--white" text-anchor="middle">левая рука</text>
-            <rect x="478" y="255" width="26" height="46" rx="6" fill="#8d1420"/><text x="440" y="322" class="b-lbl b-lbl--dark">засадная конница</text>
-            <!-- клин ордена -->
-            <g class="wedge">
-              <path d="M120 170 L250 110 L250 230 Z" fill="#2c6fb3"/>
-              <rect x="250" y="120" width="70" height="100" rx="4" fill="#2c6fb3" opacity=".85"/>
-              <text x="200" y="175" class="b-lbl b-lbl--white" text-anchor="middle">«свинья»</text>
-              <text x="285" y="175" class="b-lbl b-lbl--white" text-anchor="middle">чудь</text>
-            </g>
-          </g>
-          <!-- удар клина -->
-          <g class="ph" data-min="2">
-            <path class="draw" d="M330 170 L405 170" fill="none" stroke="#2c6fb3" stroke-width="8" marker-end="url(#arr-en)"/>
-            <text x="40" y="300" class="b-lbl b-lbl--dark">клин прорывает центр и упирается в берег</text>
-          </g>
-          <!-- фланговый охват -->
-          <g class="ph" data-min="3">
-            <path class="draw" d="M400 95 C360 105 340 130 345 160" fill="none" stroke="#c8202f" stroke-width="6" marker-end="url(#arr-rus)"/>
-            <path class="draw" d="M400 255 C360 245 340 215 345 185" fill="none" stroke="#c8202f" stroke-width="6" marker-end="url(#arr-rus)"/>
-            <path class="draw" d="M478 290 C440 300 380 280 360 230" fill="none" stroke="#8d1420" stroke-width="5" stroke-dasharray="8 5" marker-end="url(#arr-rus)"/>
-            <text x="40" y="60" class="b-lbl b-lbl--dark">фланги смыкаются — клин в клещах</text>
-          </g>
-          <!-- бегство -->
-          <g class="ph" data-min="4">
-            <path class="draw" d="M240 170 C180 160 120 150 40 130" fill="none" stroke="#2c6fb3" stroke-width="4" stroke-dasharray="6 6" marker-end="url(#arr-en)"/>
-            <text x="40" y="324" class="b-lbl b-lbl--dark">бегство · преследование 7 вёрст по льду</text>
-          </g>
-        </svg>
-
-        <ol class="steps" data-for="ice">
-          <li class="step is-active" data-phase="1"><b>1</b> Александр ставит войско у крутого берега: слабый центр, сильные фланги, конница в засаде.</li>
-          <li class="step" data-phase="2"><b>2</b> Рыцарский клин «свинья» пробивает центр — и упирается в берег: разгона больше нет.</li>
-          <li class="step" data-phase="3"><b>3</b> Полки правой и левой руки бьют с флангов, засадная конница замыкает кольцо.</li>
-          <li class="step" data-phase="4"><b>4</b> Орден бежит по льду. Псков свободен, орден отказывается от захваченных земель.</li>
-        </ol>
-        <div class="battle__facts">
-          <div><b>400 / 50</b><span>убитых / пленных рыцарей<br>по русской летописи</span></div>
-          <div><b>20 / 6</b><span>по Ливонской хронике —<br>только братья-рыцари</span></div>
-          <div><b>21 год</b><span>возраст князя</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== МЕЧ И ЩИТ ===== -->
-<section class="section section--alt" id="choice">
-  <div class="container">
-    <p class="eyebrow reveal">Главный выбор</p>
-    <h2 class="reveal">Меч — Западу, договор — Востоку</h2>
-    <p class="section__lead reveal">Одна стратегия на два фронта. Почему с одним врагом князь воевал, а с другим — нет?</p>
-
-    <div class="choice">
-      <div class="choice__col choice__col--west reveal">
-        <div class="choice__head"><svg><use href="#i-sword"/></svg><h3>Запад</h3><span>меч</span></div>
-        <p class="choice__threat">Угроза: крестоносцы требуют не только земли, но и смены веры. Это — потеря себя.</p>
-        <ul class="choice__list">
-          <li><b>1240</b> Нева</li>
-          <li><b>1241</b> Копорье</li>
-          <li><b>1242</b> Чудское озеро</li>
-          <li><b>1245</b> Литва</li>
-          <li><b>1250</b> отказ папе</li>
-          <li><b>1256</b> Финляндия</li>
-        </ul>
-        <div class="choice__bar"><span style="--w:100%">5 походов · 5 побед</span></div>
-      </div>
-
-      <div class="choice__mid reveal">
-        <div class="choice__seal">
-          <svg><use href="#i-balance"/></svg>
-        </div>
-        <p>«Не в силе Бог,<br>а в правде»</p>
-        <small>слова князя перед Невской битвой<br>по «Житию»</small>
-      </div>
-
-      <div class="choice__col choice__col--east reveal">
-        <div class="choice__head"><svg><use href="#i-shield"/></svg><h3>Восток</h3><span>щит</span></div>
-        <p class="choice__threat">Угроза: Орда несравнимо сильнее, восстание = разорение. Но дань — это не смена веры.</p>
-        <ul class="choice__list">
-          <li><b>1247</b> путь в Каракорум</li>
-          <li><b>1252</b> ярлык на Владимир</li>
-          <li><b>1257</b> перепись принята</li>
-          <li><b>1262</b> «отмолил люди»</li>
-          <li><b>Церковь</b> освобождена от дани</li>
-          <li><b>Ни одного</b> ордынского набега на Новгород</li>
-        </ul>
-        <div class="choice__bar choice__bar--east"><span style="--w:100%">4 поездки · 0 карательных походов</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== НАСЛЕДИЕ ===== -->
 <section class="section" id="legacy">
   <div class="container">
@@ -621,47 +428,12 @@
   </div>
 </section>
 
-<!-- ===== МОЙ ВЗГЛЯД ===== -->
-<section class="section section--alt" id="view">
-  <div class="container">
-    <p class="eyebrow reveal">Собственное понимание</p>
-    <h2 class="reveal">Каким я вижу Невского</h2>
-
-    <div class="theses">
-      <article class="thesis reveal">
-        <span class="thesis__num">01</span>
-        <h3>Полководец, который считал</h3>
-        <p>Его победы невелики по масштабу, но безупречны по замыслу: удар там, где не ждут, и место, где враг не может использовать силу. Он выигрывал до боя.</p>
-      </article>
-      <article class="thesis reveal">
-        <span class="thesis__num">02</span>
-        <h3>Политик трудного выбора</h3>
-        <p>Он выбрал не славу, а выживание земли: дань Орде вместо гибели городов. За это его и упрекают, и чтут — но альтернативы в XIII веке видно не было.</p>
-      </article>
-      <article class="thesis reveal">
-        <span class="thesis__num">03</span>
-        <h3>Хранитель идентичности</h3>
-        <p>Отказ папе — ключ ко всему. Можно платить дань и остаться собой; сменить веру — значит исчезнуть. Русь сохранилась как Русь во многом благодаря этой границе.</p>
-      </article>
-      <article class="thesis reveal">
-        <span class="thesis__num">04</span>
-        <h3>Образ шире биографии</h3>
-        <p>Святой для церкви, покровитель для Петра, киногерой для 1938-го, орден для 1942-го. Каждая эпоха находила в нём то, что ей нужно, — значит, он стал символом.</p>
-      </article>
-    </div>
-
-    <div class="verdict reveal">
-      <p>Роль князя в истории России — <b>не завоеватель, а хранитель</b>: он оставил после себя не новые земли, а сохранённые.</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="footer">
   <div class="container">
-    <p>Инфографика — практическое задание к лекции «Россов усердный защитник» об Александре Невском.</p>
-    <p class="footer__src">Источники: материалы лекции; Новгородская первая летопись; «Житие Александра Невского»; Ливонская рифмованная хроника. Карта и схемы битв условны.</p>
+    <p>Александр Невский · 1221 — 1263 · этапы жизни князя и события его эпохи.</p>
+    <p class="footer__src">Источники: Новгородская первая летопись; «Житие Александра Невского»; Ливонская рифмованная хроника. Карта условна, без масштаба.</p>
     <a class="footer__top" href="#top">Наверх ↑</a>
   </div>
 </footer>
